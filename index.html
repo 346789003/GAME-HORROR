@@ -21,7 +21,14 @@ body{font-family:'Segoe UI',system-ui,sans-serif}.p{font-size:15px;line-height:1
 #ph{position:fixed;left:50%;top:60px;transform:translateX(-50%);width:min(440px,92vw);max-height:62vh;overflow:auto;background:#050c10f0;border:2px solid #7cf5d4;border-radius:18px;padding:10px 14px;z-index:6;display:none;font-size:12px;box-shadow:0 0 30px #0ff4}#bT{right:1vw;top:11vh;width:9vh;height:9vh;font-size:3vh;border-color:#7cf5d4}
 #bA{right:calc(3vw + 58vh);bottom:5vh;border-color:#fd4;color:#fd4}#bW{right:calc(3vw + 58vh);bottom:calc(5vh + 14vh);border-color:#fd4;color:#fd4}body:not(.sv) #bA,body:not(.sv) #bW{display:none}
 #ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;max-height:54vh;overflow:auto;padding:4px;min-width:min(720px,88vw)}#ml .m{width:auto;margin:0;padding:12px 8px}#ml .m b{display:block;font-size:14px}#maps h2,#set h2,#equip h2,#journal h2{text-align:center}#set select,#set input{min-width:150px;margin-top:3px}
-</style></head><body>
+</style><meta name="theme-color" content="#02090b">
+<meta name="application-name" content="PARANORMAL">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PARANORMAL">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg"></head><body>
 <canvas id="c"></canvas>
 <div id="tc"><div id="joy"><div id="kn"></div></div><div id="joy2"><div id="kn2"></div></div><div class="tb" id="bS">SPRINT</div><div class="tb" id="bH">HIDE</div><div class="tb" id="bD">DROP</div><div class="tb" id="bV">DROP L</div><div class="tb" id="bT">HP</div><div class="tb" id="bA">SERANG</div><div class="tb" id="bW">GANTI</div><div class="tb" id="bL">LIGHT</div><div class="tb" id="bE">USE</div><div class="tb" id="bQ">TOOL</div><div class="tb" id="bP">II</div></div>
 <div id="ph"></div><div id="rot">📱↻<br>Mengaktifkan mode LANDSCAPE…<br>Jika layar tidak berputar otomatis, putar HP kamu</div>
@@ -469,4 +476,10 @@ $('shaderImport').onclick=()=> $('shaderFile').click();
 $('shaderFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const code=String(rd.result||'').trim();const r=glMk(code);if(r.e){$('ce').style.color='#f77';$('ce').textContent='Shader gagal dimuat: '+String(r.e).slice(0,220);return}const name=f.name.replace(/\.(glsl|frag|txt)$/i,'')||'Custom Shader';S.cs.push({n:name,c:code});S.gs='c'+(S.cs.length-1);GK='';sv();gsOpt();$('ce').style.color='#4f8';$('ce').textContent='Shader '+name+' berhasil diimpor dan diaktifkan.'};rd.onerror=()=>{$('ce').style.color='#f77';$('ce').textContent='File shader tidak bisa dibaca.'};rd.readAsText(f);e.target.value=''};
 $('shaderExport').onclick=()=>{const k=S.gs||'';if(k[0]!='c'){ $('ce').style.color='#f77';$('ce').textContent='Pilih shader buatanmu dulu pada daftar Shader HD.';return}const item=S.cs[+k.slice(1)];if(!item)return;const blob=new Blob([item.c],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(item.n||'shader').replace(/[^a-z0-9_-]/gi,'_')+'.glsl';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('ce').style.color='#4f8';$('ce').textContent='Shader diekspor sebagai file GLSL.'};
 $('dn').textContent=S.done;requestAnimationFrame(loop);
+</script><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(err => console.warn('PWA offline setup:', err));
+  });
+}
 </script></body></html>
