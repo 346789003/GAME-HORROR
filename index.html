@@ -21,6 +21,19 @@ body{font-family:'Segoe UI',system-ui,sans-serif}.p{font-size:15px;line-height:1
 #ph{position:fixed;left:50%;top:60px;transform:translateX(-50%);width:min(440px,92vw);max-height:62vh;overflow:auto;background:#050c10f0;border:2px solid #7cf5d4;border-radius:18px;padding:10px 14px;z-index:6;display:none;font-size:12px;box-shadow:0 0 30px #0ff4}#bT{right:1vw;top:11vh;width:9vh;height:9vh;font-size:3vh;border-color:#7cf5d4}
 #bA{right:calc(3vw + 58vh);bottom:5vh;border-color:#fd4;color:#fd4}#bW{right:calc(3vw + 58vh);bottom:calc(5vh + 14vh);border-color:#fd4;color:#fd4}body:not(.sv) #bA,body:not(.sv) #bW{display:none}
 #ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;max-height:54vh;overflow:auto;padding:4px;min-width:min(720px,88vw)}#ml .m{width:auto;margin:0;padding:12px 8px}#ml .m b{display:block;font-size:14px}#maps h2,#set h2,#equip h2,#journal h2{text-align:center}#set select,#set input{min-width:150px;margin-top:3px}
+
+/* V2.0 CINEMATIC REALISM LAYER */
+:root{--a:#a879ff}
+#ui{isolation:isolate;background:radial-gradient(ellipse at 50% 44%,rgba(38,18,58,.52),rgba(0,0,0,.96) 76%),linear-gradient(135deg,#09070d,#020204)}
+#ui:before{content:"";position:absolute;inset:-12%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 18% 78%,rgba(94,45,138,.19),transparent 34%),radial-gradient(ellipse at 76% 22%,rgba(91,105,124,.13),transparent 32%),radial-gradient(ellipse at 48% 105%,rgba(170,170,190,.10),transparent 38%);filter:blur(18px);animation:paranormalFog 18s ease-in-out infinite alternate}
+#ui:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.16;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 4px),radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.72) 100%);mix-blend-mode:screen}
+.p{position:relative;z-index:1}
+#menu h1{color:#e5d9ff;text-shadow:0 0 8px #a879ff,0 0 28px #6f36b8,0 2px 3px #000;letter-spacing:.16em}
+#menu button,.p button{background:linear-gradient(135deg,rgba(30,19,43,.96),rgba(7,7,12,.96));border:1px solid rgba(168,121,255,.55);color:#e4d7ff;box-shadow:inset 0 1px rgba(255,255,255,.06),0 4px 18px rgba(0,0,0,.42);transition:background .18s,border-color .18s,transform .18s}
+#menu button:active,.p button:active{background:linear-gradient(135deg,#a879ff,#4a2475);color:#fff;transform:scale(.98)}
+#menu [style*="7cf5d4"]{border-color:#a879ff!important;color:#c9aaff!important;background:#120b1d!important}
+@keyframes paranormalFog{0%{transform:translate3d(-2%,1%,0) scale(1);opacity:.55}100%{transform:translate3d(2%,-1%,0) scale(1.08);opacity:1}}
+@media(prefers-reduced-motion:reduce){#ui:before{animation:none}}
 </style><meta name="theme-color" content="#02090b">
 <meta name="application-name" content="PARANORMAL">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -73,7 +86,7 @@ const MAPS=[{n:'Abandoned House',c:['#2a2018','#4a3828'],r:['Foyer','Kitchen','A
 // ---- audio
 let A,MG,NB;
 function ainit(){if(A){A.resume();return}A=new(window.AudioContext||window.webkitAudioContext)();MG=A.createGain();MG.gain.value=S.vol;MG.connect(A.destination);NB=A.createBuffer(1,A.sampleRate,A.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-[55,58.4].forEach(f=>{const o=A.createOscillator(),g=A.createGain(),l=A.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;g.gain.value=.04;l.frequency.value=130;o.connect(l);l.connect(g);g.connect(MG);o.start()})}
+[55,58.4].forEach(f=>{const o=A.createOscillator(),g=A.createGain(),l=A.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;g.gain.value=.04;l.frequency.value=130;o.connect(l);l.connect(g);g.connect(MG);o.start()});const wind=A.createBufferSource(),wf=A.createBiquadFilter(),wg=A.createGain();wind.buffer=NB;wind.loop=true;wf.type='lowpass';wf.frequency.value=520;wg.gain.value=.018;wind.connect(wf);wf.connect(wg);wg.connect(MG);wind.start()}
 function tn(f,d,ty='sine',v=.2,f2){if(!A)return;const o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d)}
 function ns(d,v,fq,ty='lowpass'){if(!A)return;const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain(),t=A.currentTime;s.buffer=NB;f.type=ty;f.frequency.value=fq;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(MG);s.start(t);s.stop(t+d)}
 const SND={step:()=>ns(.08,.35,450),door:()=>{ns(.4,.6,250);tn(70,.3,'sine',.5)},radio:()=>ns(.5,.15,3000,'highpass'),whisper:()=>ns(1.3,.14,1800,'bandpass'),scare:()=>{ns(.8,.9,4000,'highpass');tn(300,.7,'sawtooth',.4,60)},found:()=>{tn(660,.15,'square',.1);setTimeout(()=>tn(990,.25,'square',.1),130)},beat:()=>{tn(55,.15,'sine',.7);setTimeout(()=>tn(50,.15,'sine',.6),180)},click:()=>tn(300,.05,'square',.05)};
